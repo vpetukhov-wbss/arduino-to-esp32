@@ -1,0 +1,102 @@
+=1|Дневник на светлината § =1|A light exposure counter
+@lead Избери рафт за разсад или работно бюро. Уредът натрупва секундите над избран праг на светлина. Първо калибрирай на място. § @lead Pick a seedling shelf or a desk. The device accumulates the seconds above a light threshold that you calibrate on site.
+@map light
+@cap Maker UNO, фоторезистор PGM5526, 4,7 kΩ, макетна платка и три M-M проводника. § @cap Maker UNO, PGM5526 light-dependent resistor, 4.7 kΩ, breadboard and three M-M jumpers.
+## Сглоби делителя на напрежение § ## Build the voltage divider
+1. При изключен USB постави двата крака на фоторезистора в B5 и B7. Постави резистора в D7 и D9. Няма поляритет. Съединението в ред 7 е сигналът. § 1. With USB disconnected, put the two LDR legs in B5 and B7. Fit the fixed resistor in D7 and D9. Neither part has polarity. The junction in row 7 is the signal.
+2. Свържи 5V към A5 на макетната платка, извода A0 на UNO към гнездо A7, GND към A9. A5 тук е гнездо от ред 5, а аналоговият вход на UNO е A0. § 2. Connect 5V to breadboard A5, the UNO A0 pin to socket A7, and GND to A9. A5 here is a row-5 socket. The UNO analog input is A0.
+3. Качи LightWatch. Отвори Serial Monitor на 115200. Закрий датчика с карта и освети с настолна лампа. Първото число трябва да расте при повече светлина. § 3. Upload LightWatch. Open Serial Monitor at 115200. Cover the sensor with a card, then shine a desk lamp on it. The first number should rise as the light increases.
+! Резултатът показва време над локален праг. За измерване в луксове ще ти трябва калибриране с еталонен уред. § ! The result is time above a local threshold. To measure lux you would need calibration against a reference instrument.
+=1|От напрежение до секунди § =1|From voltage to seconds
+@photo ldr|Светлочувствителната писта променя съпротивлението си. При по-силна светлина съпротивлението намалява и напрежението на A0 расте. § @photo ldr|The light-sensitive track changes resistance. In brighter light its resistance drops and the voltage on A0 rises.
+## Изчисли какво очакваш § ## Predict a reading
+При 5 V захранване напрежението е 5 × 4700 / (Rldr + 4700). Ако Rldr е 4700 Ω, A0 получава около 2,5 V. При стандартната опора 10-битовият АЦП връща число около 512 от общо 1024 възможни кода. § With a 5 V supply the junction voltage is 5 × 4700 / (Rldr + 4700). At 4700 Ω for the LDR, A0 sees about 2.5 V. With the default reference a 10-bit ADC gives about 512 out of 1024 possible codes.
+## Калибрирай с две измервания § ## Calibrate with two measurements
+Вземи по десет показания при слаба и силна светлина. Подреди всяка група и усредни двете средни числа. При резултати 200 и 800 избери OFF_LEVEL = 440 и ON_LEVEL = 560, на 40% и 60% от разликата. Редактирай константите и качи отново. § Take ten readings each in dim and bright conditions. Sort each set and average its middle pair. For medians of 200 and 800 choose OFF_LEVEL = 440 and ON_LEVEL = 560, at 40% and 60% of the span. Edit the constants and upload again.
+> 710,1,12
+> 305,0,12
+Първият ред означава ADC 710, светло, общо 12 секунди. Вторият показва спряно броене. Задръж вградения бутон D2 за 0,2 s и провери нулирането. При постоянни 0 или 1023 изключи захранването и провери двата крака и ред 7. § The first line reads ADC 710, bright, 12 seconds accumulated. The second shows a paused count. Hold the built-in D2 button for 0.2 s to reset. For a constant 0 or 1023 disconnect power and check the legs and row 7.
+! Задача. Пусни лампата за 30 s, изключи за 10 s и включи за още 15 s. Очаквай около 45 s. Рестартът изчиства брояча. § ! Exercise. Switch the lamp on for 30 s, off for 10 s and on for another 15 s. Expect about 45 s. A reset clears the counter.
+@refs adc
+@source firmware/LightWatch/LightWatch.ino
+=2|Ниво в кутия за материали § =2|A supply bin level gauge
+@lead Монтирай датчика на капака на суха кутия. Ще измериш празното пространство над съдържанието и ще подадеш кратък сигнал при почти пълна кутия. § @lead Mount the sensor on the lid of a dry bin. Measure the gap above its contents and sound a short warning when the bin is nearly full.
+@map bin
+@cap Maker UNO, HC-SR04 и четири M-F кабела. Следвай надписите на модула. Схемата показва връзките, независимо от физическия ред на изводите. § @cap Maker UNO, HC-SR04 and four M-F leads. Follow the actual module labels. This map shows connections independently of physical pin order.
+## Монтаж и проба § ## Assembly and first test
+1. Изключи USB. Свържи VCC към 5V, GND към GND, TRIG към D6, ECHO към D7. Включи плъзгача на зумера D8. Остави двата метални цилиндъра открити. § 1. Disconnect USB. Connect VCC to 5V, GND to GND, TRIG to D6 and ECHO to D7. Turn on the D8 buzzer switch. Leave the two metal cylinders unobstructed.
+2. Постави плосък картон перпендикулярно на датчика на 20 cm от челото му. Качи BinGauge и погледни първата колона на 115200 baud. Търси стабилно показание около 20 cm. § 2. Place flat cardboard perpendicular to the beam, 20 cm from the sensor face. Upload BinGauge and check the first column at 115200 baud. Look for a steady reading close to 20 cm.
+3. Измери празната кутия и желаното най-високо ниво. Попълни EMPTY_CM и FULL_CM. Остави няколко сантиметра свободно пространство и качи пак. § 3. Measure the empty bin and the highest fill level you want. Set EMPTY_CM and FULL_CM. Leave a gap of several centimetres and upload again.
+! Не свързвай 5-волтовия ECHO директно към ESP32-S3. В този проект работим само с UNO. § ! Never connect a 5 V ECHO output directly to an ESP32-S3. Use only the UNO for this circuit.
+=2|Как се измерва разстояние § =2|How ranging works
+@map timing
+Изпращаш кратък импулс на TRIG. Датчикът излъчва ултразвук, а ширината на ECHO съответства на времето за отиване и връщане. Приблизително 343 m/s са 0,0343 cm/µs. Делиш на две за еднопосочното разстояние. Затова използваме µs / 58. § A short TRIG pulse starts ultrasonic transmission. The width of ECHO represents the round trip. About 343 m/s equals 0.0343 cm/µs. Divide by two for the one-way distance. That gives the approximate µs / 58 conversion.
+@photo sonar|Примерен HC-SR04. При наклонена повърхност отражението може да се отклони. Текстилът често поглъща част от сигнала. § @photo sonar|An example HC-SR04. A tilted surface can deflect the echo. Fabric often absorbs part of the signal.
+## Три контролни точки § ## Three checks
+При EMPTY_CM = 40 и FULL_CM = 6 използваме 100 × (40 − d) / 34. При 40, 23 и 6 cm резултатите са съответно 0%, 50% и 100%. За кутия с променлива ширина процентът описва височината. § With EMPTY_CM = 40 and FULL_CM = 6 use 100 × (40 − d) / 34. Gaps of 40, 23 and 6 cm give 0%, 50% and 100%. For a tapered container this percentage measures height.
+! При 10 cm чуваш сигнал през 2 s. На 12 cm той остава включен, при 16 cm спира. При липса на ехо pulseIn приключва след около 25 ms и виждаш INVALID. § ! At 10 cm expect a beep every 2 s. It stays active at 12 cm and stops at 16 cm. If no echo arrives, pulseIn times out after about 25 ms and you see INVALID.
+@refs hc
+@source firmware/BinGauge/BinGauge.ino
+=3|Бариера за настолен макет § =3|A gate for a tabletop model
+@lead Натискаш бутон, рамото се повдига за три секунди и броячът записва един цикъл. Използвай само леко хартиено рамо с дължина около 6 cm. § @lead Press a button to raise a paper arm for three seconds and count a cycle. Use only a lightweight paper arm about 6 cm long.
+@map gate
+@cap Maker UNO, позиционно серво FS90, гнездо с ключ, 4 × AA NiMH по 1,2 V, M-M проводници и изолирани клеми. FS90R се върти непрекъснато и не е подходящо. § @cap Maker UNO, FS90 positional servo, switched holder, 4 × 1.2 V AA NiMH, M-M leads and insulated connectors. The continuous-rotation FS90R is unsuitable.
+1. Изключи USB и ключа на гнездото. Намери сигнал, плюс и маса по документацията на сервото. Проводниците на конкретната партида имат предимство пред цветовете на схемата. § 1. Disconnect USB and switch the battery holder off. Identify signal, positive and ground from the servo documentation. Check your actual lead functions against the labels on the map.
+2. Свържи сигнала към D9. Съедини минуса на пакета, масата на сервото и GND на UNO в обща клема. В отделна клема свържи плюса на пакета само към плюса на сервото. Изолирай всички открити проводници. § 2. Connect signal to D9. Join pack negative, servo ground and UNO GND in a common connector. In a separate connector join pack positive to servo positive only. Insulate exposed conductors.
+3. Качи Gate през USB. Закрепи корпуса без рамо. Включи пакета и натисни D2. След проверката изключи двете захранвания, закрепи хартиеното рамо и повтори опита. § 3. Upload Gate via USB. Secure the body without an arm. Turn on the pack and press D2. After checking movement, turn both supplies off, attach the paper arm and repeat.
+! Не захранвай сервото от GPIO. При бръмчене без движение изключи пакета веднага. Макетът няма защита от препятствия и не управлява истинска врата. § ! Never power a servo from GPIO. Switch the pack off immediately if the motor stalls or buzzes without motion. This model has no obstacle detection and cannot control a real gate.
+=3|Едно натискане, един цикъл § =3|One press, one cycle
+@map debounce
+Входът D2 има вътрешен резистор към положителното захранване. Свободният бутон дава HIGH. Натиснатият го свързва към GND и четеш LOW. Контактите отскачат механично и създават няколко бързи прехода. § D2 uses an internal pull-up resistor. The released button reads HIGH. A press connects it to GND and reads LOW. Mechanical contact bounce produces several quick transitions.
+## Как кодът отсява отскока § ## How the code filters bounce
+При промяна на raw записваме нов кандидат и неговото начално време. Приемаме го след 35 ms без промяна. Само потвърдено натискане при затворено рамо започва цикъл. При задържане не се появява нов преход. § Each change of raw records a candidate state and its start time. After 35 ms without another change we accept it. Only a confirmed press while closed starts a cycle. Holding the key creates no new transition.
+@photo servo|Показан е SG90 за ориентация как изглежда микросерво. Проектът използва FS90. Командите 1300 и 1700 µs са начални позиции, ъгълът зависи от механиката. § @photo servo|An SG90 illustrates the micro servo form factor. This build uses an FS90. Pulses of 1300 and 1700 µs are starting positions. The angle depends on the mechanism.
+! Тест. Задръж D2 за 5 s. Очаквай OPEN,1 и един CLOSED. Отпусни, изчакай 0,1 s и натисни за OPEN,2. Ако UNO се рестартира, изключи всичко и провери общата маса и разделянето на захранванията. § ! Test. Hold D2 for 5 s. Expect OPEN,1 and one CLOSED. Release, wait 0.1 s and press again for OPEN,2. If the UNO resets, disconnect everything and check common ground and the separate supplies.
+@refs sv fs maker
+@source firmware/Gate/Gate.ino
+=4|Температурен дневник по USB § =4|A USB temperature logger
+@lead Постави сондата до входа за въздух на сървърен шкаф. Сравни стойностите в покой и под товар. Остави електрониката на сухо, далеч от вентилатори и захранващи клеми. § @lead Place the probe near the intake of a server cabinet. Compare readings at idle and under load. Keep the electronics dry, clear of fans and power terminals.
+@map probe
+@cap Maker UNO, трипроводна сонда DS18B20, резистор 4,7 kΩ, макетна платка, M-M проводници. Библиотеки OneWire и DallasTemperature. § @cap Maker UNO, three-wire DS18B20 probe, 4.7 kΩ resistor, breadboard and M-M jumpers. Install OneWire and DallasTemperature.
+1. При изключен USB свържи 5V към A5, D4 към A7 и GND към A9. Постави резистора между C5 и C7. Той държи линията DATA висока, когато никой не я дърпа към маса. § 1. With USB disconnected, wire 5V to A5, D4 to A7 and GND to A9. Insert the resistor across C5 and C7. It holds DATA high whenever no device pulls the line low.
+2. Свържи VDD към E5, DQ към E7 и GND към E9. При многожилен кабел използвай клеми и твърди джъмпери. Не оставяй свободни жички между редовете. § 2. Connect VDD to E5, DQ to E7 and GND to E9. Use connectors and solid jumpers for stranded cables. Leave no stray strands between rows.
+3. Качи SerialProbe. След около 2,8 s очаквай първия ред с температура. Затопли металната част с длан. Изчакай няколко проби и виж посоката на промяната. § 3. Upload SerialProbe. Expect the first temperature row after about 2.8 s. Warm the metal tip in your palm. Watch the trend over several readings.
+! При посочената сонда търговецът описва червен VCC, жълт DATA и черен или бял GND. Провери конкретната партида преди включване. § ! For the linked probe the seller lists red VCC, yellow DATA and black or white GND. Check the actual batch before powering it.
+@refs ds probe
+=4|Защо изчакваме 800 ms § =4|Why wait 800 ms?
+@photo probe|Сонда с три проводника. Вътре има цифров датчик. При този модел използваме отделен проводник за захранване. § @photo probe|A three-wire probe contains a digital sensor. This build uses a dedicated supply conductor.
+## Команда, изчакване, отчитане § ## Request, wait, read
+При 12 бита преобразуването на DS18B20 може да отнеме до 750 ms. setWaitForConversion(false) освобождава loop() след командата. pending показва дали има започнала проба. Кодът чете след 800 ms и започва следващото измерване две секунди след предишния старт. § A DS18B20 conversion at 12 bits can take up to 750 ms. setWaitForConversion(false) releases loop() after the request. The pending flag marks a conversion in progress. Read after 800 ms and start the next measurement two seconds after the previous start.
+> uptime_ms,temp_c,status
+> 2800,21.50,OK
+> 4800,21.62,OK
+> 6800,,FAULT
+При липсващ датчик библиотеката може да върне −127 °C. Филтърът приема само физическия диапазон −55 до 125 °C. Празната колона при FAULT запазва реда и не изкривява статистиката със стойност 0. § A missing probe may produce the library sentinel −127 °C. The filter only accepts the device range of −55 to 125 °C. An empty field for FAULT preserves the row without introducing a false zero into statistics.
+## Провери повредата умишлено § ## Reproduce a fault
+Изключи захранването, махни DATA и включи отново. Потърси FAULT след първия цикъл. Изключи, върни връзката и рестартирай. Ако виждаш постоянно 85 °C на бюрото, провери захранването и изчакването след командата. 85 °C е и началната стойност на регистъра. § Power off, remove DATA and power up. Look for FAULT after the first cycle. Power off, reconnect and restart. For persistent readings of 85 °C on a desk, check power and conversion timing. The temperature register also powers up at 85 °C.
+! Двете цифри след точката са формат. За оригиналния DS18B20 стъпката при 12 бита е 0,0625 °C, а специфицираната точност е ±0,5 °C в диапазона −10 до +85 °C. Съвместимите сонди може да се различават. § ! Two decimals are a display format. A genuine DS18B20 has a 0.0625 °C step at 12 bits, with specified accuracy of ±0.5 °C from −10 to +85 °C. Compatible probes can differ.
+@refs ds
+@source firmware/SerialProbe/SerialProbe.ino
+=4|Запиши измерванията в CSV § =4|Save the readings as CSV
+## Пробен файл без свързана платка § ## Sample file without a board
+Използвай Python 3.10 или по-нова версия. Отвори терминал в основната папка. Командите са за Bash на macOS или Linux. В Windows използвай PowerShell командите по-долу. § Use Python 3.10 or later. Open a terminal in the repository root. These commands use Bash on macOS or Linux. Windows PowerShell commands follow below.
+> cd host/logger
+> python3 -m venv .venv
+> source .venv/bin/activate
+> python capture.py - sample-run.csv < sample.txt
+> python -m pip install -r requirements.txt
+> python -m serial.tools.list_ports
+> python capture.py /dev/cu.usbserial-1234 run01.csv
+## Windows PowerShell
+> cd host/logger
+> py -3 -m venv .venv
+> Get-Content sample.txt | .venv\Scripts\python.exe capture.py - test.csv
+> .venv\Scripts\python.exe -m pip install -r requirements.txt
+> .venv\Scripts\python.exe -m serial.tools.list_ports
+> .venv\Scripts\python.exe capture.py COM5 run01.csv
+Затвори Serial Monitor и замени примерния порт със своя. Спри с Ctrl+C. При повторно стартиране избери ново име за файла. Скриптът отваря файла в режим x, за да запази старите записи. § Close Serial Monitor and replace the example port with your own. Stop with Ctrl+C. Use a new filename next time. Exclusive creation mode x protects existing logs.
+## Провери CSV § ## Verify the CSV
+Тестът дава заглавие и четири реда. В третия ред данни полето temp_c е празно. utc е времето на получаване на компютъра, uptime_ms е времето от старта на платката. При отваряне на порта UNO може да се рестартира. § The sample produces a header and four rows. The third data row has an empty temp_c. The computer records utc at reception, while uptime_ms measures time since board startup. Opening the port can reset the UNO.
+! Задача. Запиши по пет минути при свободен и натоварен компютър. Сравни средните само на редовете OK и преброй отделно FAULT. Запиши и позицията на сондата. § ! Exercise. Record five minutes each at idle and under load. Compare averages of OK rows, count FAULT separately and record the probe position.
+@refs python serial
+@source host/logger/capture.py

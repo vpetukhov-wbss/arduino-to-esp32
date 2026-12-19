@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386">
+<rect x="0" y="0" width="900" height="386" rx="16" fill="#EDF3F5"/>
+<rect x="33" y="28" width="834" height="324" rx="23" fill="#153448"/>
+<rect x="19" y="141" width="111" height="85" rx="6" fill="#C6D3DD"/>
+<text x="74" y="191" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="23" fill="#153448">USB</text>
+<text x="454" y="181" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="34" fill="#FFFFFF">Maker UNO</text>
+<text x="454" y="218" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="21" fill="#A6DFDE">ATmega328P   /   5 V</text>
+<circle cx="208" cy="175" r="37" fill="#486674"/>
+<circle cx="208" cy="175" r="23" fill="#D6E4E6"/>
+<text x="208" y="182" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#153448">D2</text>
+<circle cx="727" cy="175" r="37" fill="#486674"/>
+<circle cx="727" cy="175" r="23" fill="#D6E4E6"/>
+<text x="727" y="182" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#153448">D8</text>
+<text x="208" y="238" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">бутон</text>
+<text x="727" y="238" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">зумер</text>
+<circle cx="176" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="176" cy="61" r="7" fill="#597282"/>
+<circle cx="176" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="176" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">13</text>
+<circle cx="224" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="224" cy="61" r="7" fill="#597282"/>
+<circle cx="224" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="224" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">12</text>
+<circle cx="272" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="272" cy="61" r="7" fill="#597282"/>
+<circle cx="272" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="272" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">11</text>
+<circle cx="320" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="320" cy="61" r="7" fill="#597282"/>
+<circle cx="320" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="320" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">10</text>
+<circle cx="368" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="368" cy="61" r="7" fill="#02796E"/>
+<circle cx="368" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="368" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">9</text>
+<circle cx="416" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="416" cy="61" r="7" fill="#02796E"/>
+<circle cx="416" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="416" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">8</text>
+<circle cx="488" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="488" cy="61" r="7" fill="#02796E"/>
+<circle cx="488" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="488" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">7</text>
+<circle cx="536" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="536" cy="61" r="7" fill="#02796E"/>
+<circle cx="536" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="536" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">6</text>
+<circle cx="584" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="584" cy="61" r="7" fill="#597282"/>
+<circle cx="584" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="584" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">5</text>
+<circle cx="632" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="632" cy="61" r="7" fill="#02796E"/>
+<circle cx="632" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="632" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">4</text>
+<circle cx="680" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="680" cy="61" r="7" fill="#597282"/>
+<circle cx="680" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="680" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">3</text>
+<circle cx="728" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="728" cy="61" r="7" fill="#02796E"/>
+<circle cx="728" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="728" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#EDB64F">2</text>
+<circle cx="776" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="776" cy="61" r="7" fill="#597282"/>
+<circle cx="776" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="776" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">1</text>
+<circle cx="824" cy="61" r="10" fill="#FFFFFF"/>
+<circle cx="824" cy="61" r="7" fill="#597282"/>
+<circle cx="824" cy="61" r="2.4" fill="#FFFFFF"/>
+<text x="824" y="101" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#FFFFFF">0</text>
+<circle cx="219" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="219" cy="318" r="7" fill="#597282"/>
+<circle cx="219" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="219" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">3V3</text>
+<circle cx="274" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="274" cy="318" r="7" fill="#B83735"/>
+<circle cx="274" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="274" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#EDB64F">5V</text>
+<circle cx="329" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="329" cy="318" r="7" fill="#02796E"/>
+<circle cx="329" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="329" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#EDB64F">GND</text>
+<circle cx="384" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="384" cy="318" r="7" fill="#02796E"/>
+<circle cx="384" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="384" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#EDB64F">GND</text>
+<circle cx="439" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="439" cy="318" r="7" fill="#597282"/>
+<circle cx="439" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="439" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">VIN</text>
+<circle cx="533" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="533" cy="318" r="7" fill="#02796E"/>
+<circle cx="533" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="533" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#EDB64F">A0</text>
+<circle cx="588" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="588" cy="318" r="7" fill="#597282"/>
+<circle cx="588" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="588" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">A1</text>
+<circle cx="643" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="643" cy="318" r="7" fill="#597282"/>
+<circle cx="643" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="643" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">A2</text>
+<circle cx="698" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="698" cy="318" r="7" fill="#597282"/>
+<circle cx="698" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="698" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">A3</text>
+<circle cx="753" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="753" cy="318" r="7" fill="#597282"/>
+<circle cx="753" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="753" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">A4</text>
+<circle cx="808" cy="318" r="10" fill="#FFFFFF"/>
+<circle cx="808" cy="318" r="7" fill="#597282"/>
+<circle cx="808" cy="318" r="2.4" fill="#FFFFFF"/>
+<text x="808" y="293" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#FFFFFF">A5</text>
+<text x="449" y="377" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#153448">Избрани изводи на UNO. USB е вляво.</text>
+</svg>

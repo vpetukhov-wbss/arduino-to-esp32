@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386">
+<rect x="0" y="0" width="900" height="386" rx="16" fill="#EDF3F5"/>
+<text x="25" y="102" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#153448">Бутон</text>
+<text x="25" y="240" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="start" font-size="21" fill="#153448">Рамо</text>
+<polyline points="148,61 222,61 222,133 238,133 238,61 252,61 252,133 268,133 268,61 288,61 288,133 526,133 526,61 850,61" fill="none" stroke="#2561B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="148,272 385,272 385,205 749,205 749,272 850,272" fill="none" stroke="#02796E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288,141 288,295" fill="none" stroke="#597282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="385,141 385,295" fill="none" stroke="#597282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,141 749,295" fill="none" stroke="#597282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="336" y="174" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#153448">35 ms</text>
+<text x="570" y="254" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#02796E">3000 ms</text>
+<text x="760" y="111" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#2561B0">HIGH</text>
+<text x="414" y="111" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="17" fill="#2561B0">LOW</text>
+<text x="450" y="365" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#153448">Продължителното натискане се брои веднъж.</text>
+</svg>

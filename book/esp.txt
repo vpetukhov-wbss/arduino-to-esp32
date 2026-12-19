@@ -1,0 +1,61 @@
+=5|Премини към ESP32-S3 § =5|Move to the ESP32-S3
+@lead Запази сондата и резистора от 04. Настрой новата платка без външни връзки. После свържи сондата и дисплея. § @lead Keep the probe and resistor from 04. Start with the new board alone. Then connect the probe and finally the display.
+@photo esp2|Илюстрация на платка от семейството ESP32-S3 с два USB порта. Референтният модел е Waveshare ESP32-S3-DEV-KIT-N16R8, код 3401. Следвай надписа UART на конкретната платка. § @photo esp2|Example of a dual-USB ESP32-S3 board. The reference build uses the Waveshare ESP32-S3-DEV-KIT-N16R8, shop code 3401. Locate the UART label on your board.
+## Настрой Arduino IDE 2 § ## Configure Arduino IDE 2
+1. В macOS отвори Arduino IDE → Settings. В Windows или Linux избери File → Preferences. В Additional Boards Manager URLs добави следния адрес на отделен ред. § 1. On macOS open Arduino IDE → Settings. On Windows or Linux use File → Preferences. Add this URL on its own line under Additional Boards Manager URLs.
+> https://espressif.github.io/arduino-esp32/package_esp32_index.json
+2. Отвори Boards Manager, потърси esp32 от Espressif Systems и инсталирай 3.3.8. От Tools → Board → esp32 избери ESP32S3 Dev Module. § 2. Open Boards Manager, find esp32 by Espressif Systems and install 3.3.8. Choose Tools → Board → esp32 → ESP32S3 Dev Module.
+3. За N16R8 избери Flash Size → 16MB, PSRAM → OPI PSRAM и USB CDC On Boot → Disabled. Свържи с кабел за данни порта USB-UART, избери новия сериен порт и скорост 115200 за монитора. Остави втория USB порт свободен. § 3. For N16R8 select Flash Size → 16MB, PSRAM → OPI PSRAM and USB CDC On Boot → Disabled. Connect the USB-to-UART port with a data cable. Choose the new serial port and 115200 for the monitor. Leave the second USB port free.
+! Ако качването остава на Connecting, задръж BOOT, натисни и отпусни RESET, отпусни BOOT и пробвай Upload. След записа натисни RESET. Провери и дали ползваш правилния USB порт. § ! If upload stalls at Connecting, hold BOOT, tap RESET, release BOOT and try Upload. After flashing, tap RESET. Verify the USB port as well.
+@map s3pins
+@refs esp menu board pin
+=5|Премести сондата на 3,3 V § =5|Move the probe to 3.3 V
+@map esp
+## Смени трите връзки към контролера § ## Replace the three controller leads
+1. Изключи USB и от двете платки. Откачи всички проводници на UNO. На макетната платка остави C5–C7 за резистора и E5, E7, E9 за трите извода на сондата. § 1. Disconnect both USB supplies. Remove all UNO leads. On the breadboard keep the resistor across C5–C7 and the three probe connections at E5, E7 and E9.
+2. С три M-F проводника свържи 3V3 към A5, GPIO4 към A7 и GND към A9. Резисторът сега свързва DATA към 3V3. Следвай номера на GPIO върху платката, а не номера на отвора от края на редицата. § 2. Use three M-F jumpers to connect 3V3 to A5, GPIO4 to A7 and GND to A9. The resistor now pulls DATA up to 3V3. Read the labelled GPIO number on the board rather than counting header positions.
+3. Провери с мултиметър в режим DC, ако разполагаш с такъв. Измери между B5 и B9 след захранване през UART. Търси приблизително 3,3 V. Изключи USB, преди да добавиш дисплея. § 3. If you have a meter, set DC volts and measure B5 against B9 after powering via UART. Look for approximately 3.3 V. Disconnect USB before adding the display.
+## Какво се пренася от UNO § ## What carries over from the UNO
+Запазваме същия протокол 1-Wire и същия код за преобразуване. Сменяме захранването и физическия извод. Константата 4 в OneWire bus(4) обозначава D4 на UNO и GPIO4 при избрания ESP32-S3 профил. § The 1-Wire protocol and conversion logic carry over. The supply and physical pin change. The 4 in OneWire bus(4) means D4 on the UNO and GPIO4 in this ESP32-S3 board profile.
+! Не оставяй стария 5 V проводник или резистор към 5 V. При N16R8 избягвай GPIO35–37, които могат да се използват от паметта. § ! Remove the old 5 V wire and any pull-up to 5 V. Avoid GPIO35–37 on N16R8 boards where they may be used for memory.
+@refs pin ds probe
+=5|Открий адреса на дисплея § =5|Find the display address
+@map panel
+@cap Дисплей Waveshare 0,91″, SSD1306, 128 × 32, I²C. Четирите линии се свързват по надпис. До дисплея има и отделна трипроводна сонда от предишната страница. § @cap Waveshare 0.91″ SSD1306, 128 × 32, I²C. Follow the four labels. Keep the separate three-wire probe connected as on the previous page.
+1. При изключен USB постави четирите пина на дисплея в четири различни реда, например E15–E18. Запиши кой ред е VCC, GND, SDA и SCL. Редът на изводите се различава между модулите. § 1. With USB off, insert the display pins into four different rows such as E15–E18. Write down which row is VCC, GND, SDA and SCL. Their order varies across modules.
+2. От гнездо A на реда VCC пусни M-M проводник до B5. От реда GND пусни друг до B9. От реда SDA пусни M-F до GPIO8, от SCL до GPIO9. При модул с кабел използвай същите означения. § 2. Run an M-M wire from socket A on the VCC row to B5. Connect its GND row to B9. Use M-F leads from the SDA row to GPIO8 and from SCL to GPIO9. Follow the same labels on a cabled module.
+3. Качи BusScan. При едно устройство очаквай ACK 0x3C и Devices: 1. Ако видиш 0x3D, промени ADDR в Panel. При нула изключи захранването и проследи SDA и SCL. § 3. Upload BusScan. With one display expect ACK 0x3C and Devices: 1. If detection returns 0x3D, edit ADDR in Panel. If zero devices appear, disconnect power and trace SDA and SCL.
+! Скенерът проверява кой адрес потвърждава заявка. Той не разпознава модела или резолюцията на дисплея. § ! The scanner detects which address acknowledges a request. It cannot identify the display model or resolution.
+@refs display pin
+@source firmware/BusScan/BusScan.ino
+=5|Термометър с памет за състоянието § =5|A thermometer that remembers its state
+@map hysteresis
+## Как да избегнеш непрекъснатото превключване § ## Prevent repeated switching
+Качи Panel. Първият ред на екрана е температурата, вторият е състоянието. При 28 °C или повече преминаваме в HOT. След това стойност 27 °C задържа HOT. При 26 °C или по-малко се връщаме към OK. Двата прага образуват хистерезис. § Upload Panel. The first line displays the temperature and the second shows the state. At 28 °C or above the state becomes HOT. A subsequent 27 °C keeps it HOT. At 26 °C or below it returns to OK. This two-threshold behaviour is hysteresis.
+## Проведи възпроизводим тест § ## Run a repeatable test
+Изчакай сондата да се стабилизира. За демонстрация постави горния праг 2 °C над стайната температура и долния 0,5 °C над нея. Качи кода, затопли с длан и остави да изстине. Наблюдавай реда на състоянията. § Let the probe settle. To demonstrate, set the upper threshold 2 °C above room temperature and the lower one 0.5 °C above it. Upload, warm by hand and allow it to cool. Observe the order of states.
+> 25.5 → OK     28.1 → HOT     27.0 → HOT     25.9 → OK
+Това е пример с фабричните прагове на скеча. При невалидна проба виждаш FAULT. Екранът е едноцветен. Буферът му използва 128 × 32 / 8 = 512 байта. oled.display() изпраща подготвения кадър през I²C. § This example uses the sketch's original thresholds. An invalid sample shows FAULT. A monochrome frame buffer occupies 128 × 32 / 8 = 512 bytes. oled.display() sends the prepared frame over I²C.
+! При светъл, но празен дисплей провери адреса, контролера и резолюцията 128 × 32. Ако дисплеят показва FAULT, връзката по I²C вече работи. Търси причината по линията на сондата. § ! If the display powers up but stays blank, check the address, controller and 128 × 32 size. If it says FAULT, I²C is already working. Trace the probe wiring.
+@source firmware/Panel/Panel.ino
+=6|Датчик с локален HTTP адрес § =6|A sensor with a local HTTP endpoint
+@lead Изключи USB, махни OLED и запази схемата на сондата от 05. Ще четеш JSON от телефон или компютър в същата мрежа. § @lead Unplug USB, remove the OLED and keep the probe circuit from 05. Read JSON from a phone or computer on the same network.
+@map station
+## Направи локална конфигурация § ## Create a local configuration
+1. Във firmware/Station копирай secrets.example.h като secrets.h в същата папка. Попълни WIFI_NAME и WIFI_KEY с име и парола на отделна тестова мрежа на 2,4 GHz. Запази кавичките. Остави файла пример непроменен. § 1. Inside firmware/Station copy secrets.example.h to secrets.h in the same folder. Set WIFI_NAME and WIFI_KEY for a separate 2.4 GHz lab network. Keep the quotation marks. Leave the example file unchanged.
+> cp firmware/Station/secrets.example.h firmware/Station/secrets.h
+2. Качи Station. Изчакай ред IP в Serial Monitor и запиши адреса, например 192.168.1.42. Използвай действителния адрес в командата или отвори същия URL в браузър. § 2. Upload Station. Wait for the IP line in Serial Monitor and note the address, for example 192.168.1.42. Substitute the actual address in the command or open that URL in a browser.
+> curl -i http://192.168.1.42/reading
+> {"ok":true,"seq":12,"tempC":23.50,"ageMs":410}
+! HTTP тук е без криптиране и вход. Използвай изолирана локална мрежа без пренасочване на портове. Не качвай secrets.h, компилиран фърмуер с пароли или снимки на конфигурацията. § ! This HTTP service has no encryption or login. Use an isolated local network without port forwarding. Keep secrets.h, firmware binaries containing passwords and configuration screenshots out of public repositories.
+=6|Как FreeRTOS отделя измерването § =6|How FreeRTOS separates sampling
+## Две задачи и пощенска кутия с едно място § ## Two tasks and a one-slot queue
+Задачата sampleTask притежава 1-Wire шината. Заявката към датчика може да я задържи стотици милисекунди. През това време loop() продължава да обслужва HTTP. Адресът на локалния обект s се подава към xQueueOverwrite, което копира структурата в опашката. Следващата проба заменя предишната. § The sampleTask task owns the 1-Wire bus. A sensor conversion can occupy it for hundreds of milliseconds. Meanwhile loop() continues to serve HTTP. The address of the local s object is passed to xQueueOverwrite, which copies the structure into the queue. The next sample replaces the previous one.
+Четецът използва xQueuePeek с нулево чакане. Така и два поредни клиента могат да прочетат една и съща проба. Вариант с xQueueReceive би извадил елемента. Опашката има дължина точно 1, както изисква xQueueOverwrite. § The reader calls xQueuePeek with zero wait. Two consecutive clients can read the same sample. Using xQueueReceive would remove the item. The queue length is exactly one as required by xQueueOverwrite.
+## Какво означават полетата § ## Interpret the response
+@fields
+## Предизвикай липса на данни § ## Trigger a data fault
+Изключи захранването, откачи DATA и стартирай отново. Провери адреса от монитора. Заявката трябва да върне HTTP 503 и {"ok":false}. Възстанови сондата при изключен USB. След ново стартиране изчакай първата валидна проба и провери за 200. § Disconnect power, remove DATA and restart. Recheck the IP in the monitor. The endpoint should return HTTP 503 and {"ok":false}. Restore the probe with USB unplugged. After restarting wait for the first valid reading and check for 200.
+! При WiFi retry провери данните и честотната лента. При IP без достъпен адрес провери дали рутерът забранява връзки между Wi-Fi клиентите. При рестарт seq започва отначало. § ! For WiFi retry check the credentials and frequency band. If the device has an IP but is unreachable, check client isolation on your router. A reset restarts seq.
+@refs rt esp
+@source firmware/Station/Station.ino

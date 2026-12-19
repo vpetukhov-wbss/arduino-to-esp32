@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rack 01 · ESP32-S3</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(940px,94%);font:16px system-ui;color:#122e3c;background:#f5f6ef;padding:32px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{font:700 14px monospace;letter-spacing:1px}button,a{color:#164d58;background:none;border:1px solid #9db6b2;border-radius:20px;text-decoration:none;padding:7px 15px;cursor:pointer;font:600 14px system-ui}
+main{background:white;border:1px solid #d5deda;border-radius:18px;padding:4%;margin:24px 0}
+h1{font-size:clamp(22px,4vw,36px);letter-spacing:-.7px;margin:0}output{font-size:clamp(46px,9vw,76px);font-weight:550;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+small,#stamp{color:#48606a;font-size:14px}#state{background:#ffedc5;padding:6px 12px;border-radius:8px;font-weight:650;font-size:14px}
+canvas{width:100%;height:220px;display:block;margin:10px 0}footer{border-top:1px solid #ccdcd5;padding-top:16px}
+</style>
+<header><b>ESP32-S3 &nbsp; / &nbsp; RACK 01</b><button id="lang">English</button></header>
+<main><div class="row"><h1 id="heading"></h1><span id="state" role="status">…</span></div>
+<div class="row"><output id="temp">—</output><span id="stamp"></span></div>
+<canvas id="plot" role="img"></canvas>
+<footer><small id="range"></small><a id="download" href="/history.csv">CSV ↓</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let bg=true,data=null,offline=true;
+const t=(b,e)=>bg?b:e;
+function draw(){
+ document.documentElement.lang=bg?'bg':'en';
+ el('heading').textContent=t('Температура в шкафа','Rack temperature');
+ el('lang').textContent=t('English','Български');
+ el('download').textContent=t('Изтегли CSV ↓','Download CSV ↓');
+ const pts=data?.points||[],last=pts.at(-1),v=last?.tempC;
+ const bad=offline||v==null||Date.now()-Date.parse(last.utc)>15000;
+ el('temp').textContent=bad?'—':v.toFixed(2)+' °C';
+ el('state').textContent=bad?t('Няма данни','No data'):data.demo?t('Симулация','Simulation'):t('На живо','Live');
+ el('state').style.background=bad?'#ffe1d6':data.demo?'#ffedc5':'#cef1e1';
+ el('stamp').textContent=last?new Date(last.utc).toLocaleTimeString(bg?'bg-BG':'en-GB'):'';
+ el('range').textContent=t('До 120 показания · през 5 секунди','Up to 120 samples · every 5 seconds');
+ let c=el('plot'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ c.setAttribute('aria-label',el('heading').textContent+' °C');
+ c.width=w*dpr;c.height=h*dpr;let ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const a=pts.map(p=>p.tempC).filter(v=>v!=null);
+ if(!a.length)return;
+ let low=Math.floor(Math.min(...a))-1,high=Math.ceil(Math.max(...a))+1;
+ const x=i=>48+(w-62)*i/Math.max(1,pts.length-1),y=v=>12+(h-47)*(high-v)/(high-low);
+ ctx.font='12px system-ui';ctx.fillStyle='#496475';ctx.strokeStyle='#dbe3df';
+ for(let i=0;i<5;i++){let b=low+(high-low)*i/4;ctx.fillText(b.toFixed(1),0,y(b)+4);
+ ctx.beginPath();ctx.moveTo(44,y(b));ctx.lineTo(w-8,y(b));ctx.stroke()}
+ ctx.fillText(pts[0].utc.slice(11,19)+' UTC',44,h-6);
+ if(pts.length>1)ctx.fillText(last.utc.slice(11,19),w-64,h-6);
+ ctx.strokeStyle=ctx.fillStyle='#007e75';ctx.lineWidth=2.6;
+ pts.forEach((p,i)=>{if(p.tempC==null)return;const u=x(i),v=y(p.tempC);
+ if(pts[i-1]?.tempC!=null){ctx.beginPath();ctx.moveTo(x(i-1),y(pts[i-1].tempC));ctx.lineTo(u,v);ctx.stroke()}
+ ctx.beginPath();ctx.arc(u,v,i===pts.length-1?4:2,0,2*Math.PI);ctx.fill()});
+}
+el('lang').onclick=()=>{bg=!bg;draw()};window.onresize=draw;
+async function sync(){try{const r=await fetch('/api/history',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+ if(!r.ok)throw Error();data=await r.json();offline=false}catch{offline=true}draw();setTimeout(sync,2500)}
+sync();
+</script>
+</html>

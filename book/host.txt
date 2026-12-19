@@ -1,0 +1,86 @@
+=7|Стартирай таблото без платка § =7|Run the dashboard without a board
+@lead Този проект добавя компютър към станцията от 06. Приложението на ASP.NET Core чете датчика през пет секунди, рисува последните 120 проби и записва CSV. § @lead This project adds a computer to the station from 06. An ASP.NET Core application polls the sensor every five seconds, plots the latest 120 samples and writes a CSV file.
+@screen
+@cap Екранна снимка от включения симулатор. Използвай бутона в горния десен ъгъл за смяна на езика. § @cap Screenshot of the included simulator. Use the top-right button to switch languages.
+## Първо пускане § ## First run
+Инсталирай .NET 10 SDK. На Mac с Apple Silicon избери Arm64, на Intel Mac избери x64. В нов терминал от основната папка провери SDK и стартирай сървъра. § Install the .NET 10 SDK. On an Apple Silicon Mac use Arm64. On an Intel Mac use x64. In a new terminal at the repository root check the SDK and start the server.
+> dotnet --list-sdks
+> dotnet run --project host/Dashboard --no-launch-profile
+Отвори http://127.0.0.1:5180 в браузър на същия компютър. Трябва да виждаш „Симулация“. След 15 секунди провери дали има няколко точки. Натисни „Изтегли CSV“ и виж заглавието utc,temp_c. Спри с Ctrl+C. § Open http://127.0.0.1:5180 in a browser on the same computer. Look for “Simulation”. After 15 seconds check for several points. Click “Download CSV” and verify the utc,temp_c header. Stop with Ctrl+C.
+! Без STATION_URL таблото записва примерни данни в demo.csv. При зададен адрес записва в station.csv, дори когато връзката прекъсне. Файловете са в работната папка на приложението. § ! With no STATION_URL the app writes simulated values to demo.csv. With a configured URL it uses station.csv, even during an outage. Files live in the app working directory.
+@refs net api
+=7|Свържи истинския датчик § =7|Connect the actual sensor
+@map dashboard
+## Конфигурация на компютъра § ## Configure the computer
+Остави Station от 06 на ESP32-S3. Провери /reading от същия компютър. Замени примерния IP и изпълни командата за твоята среда, после стартирай приложението. § Keep Station from 06 on the ESP32-S3. Check /reading from this computer. Replace the example IP, use the appropriate command for your shell, then start the app.
+> # macOS / Linux
+> export STATION_URL=http://192.168.1.42/reading
+> # Windows PowerShell
+> $env:STATION_URL="http://192.168.1.42/reading"
+> # Both
+> dotnet run --project host/Dashboard --no-launch-profile
+## Провери пътя на една проба § ## Follow a reading through the system
+1. Сравни tempC от устройството с графиката. Те могат да се различават леко. Датчикът мери през 2 s, а сървърът пита през 5 s. В браузъра отвори и http://127.0.0.1:5180/api/history. § 1. Compare tempC on the device with the chart. Readings may differ slightly. The device samples every 2 s and the server polls every 5 s. Also inspect http://127.0.0.1:5180/api/history in the browser.
+2. Изключи USB на платката за 20 s. Очаквай „Няма данни“ и празни стойности в CSV. Включи я отново. Ако адресът се е сменил, обнови STATION_URL и рестартирай процеса. § 2. Unplug the board for 20 s. Expect “No data” and blank values in the CSV. Reconnect it. If the address changed, update STATION_URL and restart the process.
+! За да върнеш симулацията, изчисти променливата с unset STATION_URL в Bash или Remove-Item Env:STATION_URL в PowerShell. Стартирай отново. § ! To restore simulation, use unset STATION_URL in Bash or Remove-Item Env:STATION_URL in PowerShell, then restart.
+=7|Как се пазят достоверни данни § =7|Keeping the history trustworthy
+## Два часовника и една опашка § ## Two clocks and one queue
+Времето на датчика показва възрастта на измерването. Компютърът записва часа на получаване в UTC. Отговор без поле ageMs, със стойност над 6000 ms или с невалидна температура създава празна точка. В графиката прекъсването остава видимо. § The device reports the age of a sample. The computer records its reception time in UTC. Missing ageMs, an age over 6000 ms or an invalid temperature produces a blank point. The gap remains visible on the chart.
+Опашката пази последните 120 отговора в паметта. При период 5 s това са около десет минути. След рестарт графиката започва отначало. CSV остава на диска и към него се добавят новите записи. § The in-memory queue holds the last 120 responses. At a 5 s interval this covers about ten minutes. Restarting clears the chart. The CSV remains on disk and new rows append to it.
+## Повтори автоматичната проверка § ## Reproduce the integration check
+Спри работещото табло, за да освободиш порт 5180. От основната папка изпълни следната команда с Python 3.10+ и .NET 10 SDK. В Windows можеш да замениш python3 с py -3. § Stop the running dashboard to release port 5180. From the repository root run this command with Python 3.10+ and the .NET 10 SDK. On Windows you can replace python3 with py -3.
+> python3 tests/dashboard.py
+@mock
+Тестът стартира локален имитатор и отделен процес на .NET. Той проверява /api/history, началната страница и CSV. Изчакай Dashboard integration OK. Временните измервания остават отделени от истинската история. § The test starts a local sensor stub and a separate .NET process. It checks /api/history, the home page and CSV. Wait for Dashboard integration OK. Temporary readings stay separate from the real history.
+! При продължителна работа добави ротация на файловете. Тази учебна реализация зарежда целия CSV в паметта при сваляне. Таблото слуша само на 127.0.0.1. § ! For long runs add log rotation. This training implementation loads the entire CSV into memory on download. The dashboard listens on 127.0.0.1 only.
+@file host/Dashboard/wwwroot/index.html
+@source host/Dashboard/Program.cs
+=8|Изпращай данни с MQTT § =8|Publish readings over MQTT
+@lead В този проект ESP32-S3 публикува съобщение през пет секунди. Получателите се абонират за тема през локален брокер. Сондата остава на GPIO4 с резистор към 3V3. § @lead The ESP32-S3 now publishes a message every five seconds. Receivers subscribe to a topic through a local broker. Keep the probe on GPIO4 with its pull-up to 3V3.
+@map mqtt
+## Брокер за отделна тестова мрежа § ## A broker for an isolated lab network
+1. На компютъра инсталирай Mosquitto 2.x. В macOS с Homebrew изпълни brew install mosquitto. В Windows използвай официалния инсталатор и добави папката на Mosquitto към PATH. Провери дали друг процес вече използва порт 1883. § 1. Install Mosquitto 2.x on the computer. On macOS with Homebrew run brew install mosquitto. On Windows use the official installer and add its folder to PATH. Check for an existing service on port 1883.
+2. От основната папка отвори host/mqtt. Копирай примерния конфигурационен файл. В новия файл замени 192.168.1.20 с IPv4 адреса на компютъра в лабораторната мрежа. За тест само на компютъра използвай 127.0.0.1. § 2. From the root enter host/mqtt. Copy the sample configuration file. Replace 192.168.1.20 with the computer's IPv4 address on the lab network. For a computer-only test use 127.0.0.1.
+> cd host/mqtt
+> cp mosquitto.example.conf mosquitto.local.conf
+> mosquitto_passwd -c passwd probe
+> mosquitto_passwd passwd observer
+> mosquitto -c mosquitto.local.conf -v
+! Задай различни тестови пароли. Използвай -c при mosquitto_passwd само за нов файл, защото изтрива съществуващите записи. Остави терминала отворен. § ! Use different lab passwords. Use -c with mosquitto_passwd only for a new file because it overwrites existing entries. Leave the terminal open.
+@refs broker password conf
+=8|Тест с два клиента § =8|Test with two clients
+## Терминал 2 · наблюдател § ## Terminal 2 · observer
+Отвори още един терминал в основната папка. Следващите команди са за macOS или Linux. В PowerShell създай средата с py -3 -m venv .venv и използвай .venv\Scripts\python.exe вместо python, без source. § Open another terminal at the repository root. The following commands target macOS and Linux. In PowerShell create the environment with py -3 -m venv .venv and use .venv\Scripts\python.exe in place of python, skipping source.
+> cd host/mqtt
+> python3 -m venv .venv
+> source .venv/bin/activate
+> python -m pip install -r requirements.txt
+> python watch.py 192.168.1.20
+Въведи паролата за observer и изчакай Listening. Замени адреса навсякъде с адреса от listener. Файлът acl дава на observer само четене и на probe само запис в двете теми. § Enter the observer password and wait for Listening. Use the listener address throughout. The acl file grants observer read access and probe write access to the two topics.
+## Терминал 3 · пробно съобщение § ## Terminal 3 · test message
+> cd host/mqtt
+> .venv/bin/python watch.py 192.168.1.20 --sample
+За Windows използвай .venv\Scripts\python.exe. Въведи паролата за probe. Абонатът трябва да получи следния ред. § On Windows use .venv\Scripts\python.exe. Enter the probe password. Expect this line in the subscriber terminal.
+> lab/rack1/temp {"ok":true,"tempC":22.50}
+## Как да локализираш проблема § ## Locate a fault
+Connection refused обикновено означава грешен адрес, порт или спрян брокер. При Not authorized провери потребителя, паролата и правата. Ако си тествал на 127.0.0.1, спри брокера с Ctrl+C и смени listener с частния адрес, преди да включиш платката. § Connection refused usually points to a wrong address, port or stopped broker. For Not authorized check the account, password and permissions. If you tested with 127.0.0.1, stop the broker with Ctrl+C and change the listener to the private address before adding the board.
+! Порт 1883 в този пример пренася пароли и данни без криптиране. Разреши достъп само на лабораторните устройства. Не го публикувай към интернет. За друга мрежа първо добави TLS с проверка на сертификата. § ! Port 1883 in this setup carries passwords and data without encryption. Limit access to the lab devices. Do not expose it to the internet. Add TLS with certificate validation before using another network.
+@file host/mqtt/acl
+@file host/mqtt/mosquitto.example.conf
+@source host/mqtt/watch.py
+=8|Премини от проба към издател § =8|Switch from a sample to a publisher
+## Фърмуер и локални параметри § ## Firmware and local settings
+Спри таблото от 07. Копирай secrets.example.h в secrets.h този път в папката Publisher и попълни петте настройки. За BROKER използвай адреса на компютъра, без http:// и без номер на порт. § Stop the dashboard from 07. Copy secrets.example.h to secrets.h in the Publisher folder this time. Fill in the five settings. Use the computer's IP for BROKER, without http:// or a port number.
+> cd firmware/Publisher
+> cp secrets.example.h secrets.h
+@secret
+Качи Publisher, отвори Serial Monitor и остави абоната от терминал 2 да работи. IP адресът на компютъра трябва да съвпада с адреса в listener. Виждаш online и след това температури. § Upload Publisher, open Serial Monitor and keep the subscriber from terminal 2 running. The computer address should match listener. Expect online followed by temperatures.
+> lab/rack1/status online
+> lab/rack1/temp {"ok":true,"tempC":23.75}
+## Три проверки за надеждност § ## Three reliability checks
+1. Стартирай отново абоната. Брокерът пази последния статус заради retain. Следващата температура пристига при ново публикуване. § 1. Restart the observer. The broker keeps the last status because retain is set. The next temperature arrives on a new publication.
+2. Изключи USB без нормално прекъсване. Брокерът публикува завещанието offline, когато установи загубата на връзка. Изчакай поне 30 s. § 2. Unplug USB without a graceful disconnect. The broker publishes the offline Last Will once it detects the loss. Allow at least 30 s.
+3. Стартирай с изключен DATA. Очаквай online и {"ok":false}. Така отличаваш работеща мрежа от повреда на сензора. Възстанови сондата при изключено захранване. § 3. Start with DATA disconnected. Expect online and {"ok":false}. This distinguishes a working network from a probe fault. Reconnect the sensor with power off.
+! Температурите са QoS 0. Пропуснатите измервания не се възстановяват автоматично. При втори датчик промени rack1 и допълни acl с отделни права. § ! Temperatures use QoS 0. Missed readings are not automatically recovered. For a second station change rack1 and add separate permissions in acl.
+@refs pub sub
+@source firmware/Publisher/Publisher.ino

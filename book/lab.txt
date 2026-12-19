@@ -1,0 +1,34 @@
+=9|Диагностика от кабела до API § =9|Troubleshooting from cable to API
+@trouble
+## Правило за повторяем опит § ## A repeatable bench routine
+Запиши началното състояние, промени само едно нещо, повтори теста и сравни. Ако 05 работи, а 06 няма IP, върни се към последната работеща версия само за проверка на сондата. После прегледай мрежовите параметри. § Record the initial state, change one thing, repeat and compare. If 05 works and 06 has no IP, return briefly to the last working firmware to verify the probe. Then review the network settings.
+! Тези опити са за обучение на ниско напрежение. Не използвай учебната станция като единствена защита на оборудване, хора, храни или лекарства. § ! These are low-voltage learning projects. Do not depend on a training station as the sole safeguard for equipment, people, food or medicines.
+=9|Финален проект за домашна лаборатория § =9|A final project for your home lab
+@lead Измери дали температурата на входящия въздух се променя при обичайно натоварване на компютъра. Запази резултат, който друг човек може да повтори. § @lead Measure how intake air changes under a routine computer workload. Produce a record that another person can reproduce.
+## Протокол за 30 минути § ## A 30-minute protocol
+1. Постави сондата отвън на една и съща височина при входа за въздух. Не я допирай до метал. Запиши позицията и стайната температура. Стартирай 06 и 07. Провери, че няма етикет „Симулация“. § 1. Fix the probe outside at intake height, clear of metal. Record its position and room temperature. Start 06 and 07. Verify the Simulation label is absent.
+2. Запиши 10 минути в покой, 10 минути при обичайна компилация или друга повторяема задача и 10 минути след нея. Отбележи началото на всеки етап в UTC. Не променяй охлаждането. § 2. Record 10 minutes at idle, 10 minutes during a normal build or another repeatable task and 10 minutes afterwards. Note each start in UTC. Leave cooling unchanged.
+3. Изтегли CSV. Изчисли средна температура и максимум на всеки етап. Преброй празните редове. За реалните интервали използвай времевите печати, защото срив или рестарт може да прекъсне записа. § 3. Download the CSV. Calculate each stage's mean and maximum. Count blank samples. Use timestamps for elapsed time since a crash or restart may interrupt collection.
+@protocol
+Примерни средни 23,4 °C и 26,1 °C дават промяна +2,7 °C. Ако има 117 валидни проби от 120 планирани, покритието е 97,5%. Това са числа за проверка на сметката. § Example means of 23.4 °C and 26.1 °C give a +2.7 °C change. If 117 of 120 scheduled samples are valid, coverage is 97.5%. These numbers are provided to check your arithmetic.
+! Критерий за завършване. Покажи CSV, графика и отделен тест с прекъсване. Обясни защо липсващата стойност не е нула и защо една проба на входа не измерва температурата на процесора. § ! Completion test. Show a CSV, a graph and a separate disconnection test. Explain why a missing value is not zero and why an intake probe cannot measure CPU temperature.
+=9|Какво е проверено § =9|What was checked
+@build
+## Автоматични проверки § ## Automated checks
+Компилация с Arduino CLI 1.3.1 за arduino:avr:uno и esp32:esp32:esp32s3 с FlashSize=16M и PSRAM=opi. Размерите са за конкретните версии и примерни мрежови настройки. При промяна на библиотеки или константи може да се различават. § Built with Arduino CLI 1.3.1 for arduino:avr:uno and esp32:esp32:esp32s3 with FlashSize=16M and PSRAM=opi. Sizes reflect the selected versions and sample network configuration. Library or constant changes can alter them.
+> g++ -std=c++17 -Itests/stubs tests/sim.cpp -o /tmp/uno-sim
+> /tmp/uno-sim
+> python3 tests/test_logger.py
+> python3 tests/dashboard.py
+Първият тест извиква реалните loop() функции на 01–03 със симулирани входове. Следват проверки на CSV и тест на .NET със симулиран HTTP източник. Проверена е и размяната на тестово съобщение с Mosquitto 2.0.22 на локален адрес. § The first test drives the actual loop() functions of 01–03 with simulated inputs. CSV checks and a .NET test with a mock HTTP source follow. A test message was also exchanged with Mosquitto 2.0.22 on loopback.
+! Няма физическо изпитване на сглобените устройства. Данните в примерите не са лабораторни измервания. Преди продължителна работа провери своята платка, окабеляване, захранване и показания спрямо независим уред. § ! The assembled devices have not been bench-tested. Example readings are not lab measurements. Before extended use verify your board, wiring, power and readings against an independent instrument.
+=9|Снимки и технически източници § =9|Photos and technical sources
+Снимките са от Wikimedia Commons. Заглавието води към оригиналната страница, а лицензът към условията. Изображенията са преоразмерени и оптимизирани за печат. Снимките с CC BY-SA остават под съответния лиценз. § Photographs come from Wikimedia Commons. Each title links to the original page and the licence links to its terms. Images were resized and optimised for print. CC BY-SA images retain their respective licences.
+@credits
+Схемите са оригинални чертежи. Екранните снимки са от демонстрационния режим на включеното приложение. Имената на търговците и производителите служат за идентификация. Връзките към магазините са без партньорски кодове. § The connection maps are original drawings. Screenshots come from the included app in simulation mode. Vendor and manufacturer names identify the products. Store links have no affiliate codes.
+## Избрани технически справки § ## Selected references
+@refs maker adc time bb dmm
+@refs hc sv ds display
+@refs esp menu pin rt
+@refs net api serial
+@refs conf password pub sub

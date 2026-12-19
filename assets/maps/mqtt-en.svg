@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386">
+<rect x="0" y="0" width="900" height="386" rx="16" fill="#EDF3F5"/>
+<rect x="22" y="90" width="183" height="113" rx="14" fill="#153448"/>
+<text x="113" y="137" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#FFFFFF">ESP32-S3</text>
+<text x="113" y="175" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#D6F1F4">Publisher</text>
+<polyline points="208,146 238,146" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="228,138 238,146 228,154" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="244" y="90" width="183" height="113" rx="14" fill="#02796E"/>
+<text x="335" y="137" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#FFFFFF">Wi-Fi</text>
+<text x="335" y="175" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#D6F1F4">2.4 GHz</text>
+<polyline points="430,146 460,146" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="450,138 460,146 450,154" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="90" width="183" height="113" rx="14" fill="#153448"/>
+<text x="557" y="137" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#FFFFFF">Mosquitto</text>
+<text x="557" y="175" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#D6F1F4">TCP 1883</text>
+<polyline points="652,146 682,146" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="672,138 682,146 672,154" fill="none" stroke="#02796E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="688" y="90" width="183" height="113" rx="14" fill="#02796E"/>
+<text x="779" y="137" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#FFFFFF">Client</text>
+<text x="779" y="175" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="18" fill="#D6F1F4">lab/rack1/#</text>
+<text x="450" y="263" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="23" fill="#02796E">lab/rack1/temp    →    JSON</text>
+<text x="450" y="313" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="#153448">lab/rack1/status    →    online / offline</text>
+<text x="450" y="52" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#597282">Data flow</text>
+</svg>

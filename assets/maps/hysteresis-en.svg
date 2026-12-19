@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386">
+<rect x="0" y="0" width="900" height="386" rx="16" fill="#EDF3F5"/>
+<text x="94" y="100" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#B83735">28 °C</text>
+<polyline points="154,94 861,94" fill="none" stroke="#B83735" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="218" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="19" fill="#02796E">26 °C</text>
+<polyline points="154,212 861,212" fill="none" stroke="#02796E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="154,265 296,94 413,54 512,141 612,119 714,212 840,255" fill="none" stroke="#2561B0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="296" cy="94" r="9" fill="#B83735"/>
+<polyline points="296,106 296,290" fill="none" stroke="#597282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="714" cy="212" r="9" fill="#02796E"/>
+<polyline points="714,224 714,290" fill="none" stroke="#597282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="154" y="292" width="142" height="46" rx="0" fill="#02796E"/>
+<text x="225.0" y="323" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="21" fill="#FFFFFF">OK</text>
+<rect x="296" y="292" width="418" height="46" rx="0" fill="#B83735"/>
+<text x="505.0" y="323" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="21" fill="#FFFFFF">HOT</text>
+<rect x="714" y="292" width="141" height="46" rx="0" fill="#02796E"/>
+<text x="784.5" y="323" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="21" fill="#FFFFFF">OK</text>
+<text x="612" y="54" font-family="DejaVu Sans, sans-serif" font-weight="700" text-anchor="middle" font-size="20" fill="#153448">Temperature over time</text>
+</svg>

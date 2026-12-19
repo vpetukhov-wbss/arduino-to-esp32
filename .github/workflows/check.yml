@@ -1,0 +1,25 @@
+name: Course checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.3.1
+      - run: bash tools/install.sh
+      - run: bash tools/build.sh
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: g++ -std=c++17 -Itests/stubs tests/sim.cpp -o /tmp/sim && /tmp/sim
+      - run: python3 tests/test_logger.py
+      - run: python3 tests/dashboard.py
+      - run: python3 tests/materials.py

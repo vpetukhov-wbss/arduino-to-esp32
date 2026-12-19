@@ -1,0 +1,7 @@
+user probe
+topic write lab/rack1/status
+topic write lab/rack1/temp
+
+user observer
+topic read lab/rack1/status
+topic read lab/rack1/temp

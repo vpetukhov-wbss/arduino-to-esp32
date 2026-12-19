@@ -1,0 +1,5 @@
+uptime_ms,temp_c,status
+2800,21.50,OK
+4800,21.62,OK
+6800,,FAULT
+8800,21.75,OK
