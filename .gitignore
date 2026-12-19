@@ -1,0 +1,15 @@
+**/secrets.h
+**/bin/
+**/obj/
+*.csv
+*.log
+*.env
+*.pem
+*.key
+**/passwd
+**/mosquitto.local.conf
+.venv/
+__pycache__/
+.DS_Store
+.vscode/
+.idea/
